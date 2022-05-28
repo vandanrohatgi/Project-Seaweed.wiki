@@ -1,0 +1,1 @@
+This wiki goes into the details of the available information, tools and Ideas from the [Trickest Repository](https://github.com/trickest/cve) that can be used for the project Seaweed.
