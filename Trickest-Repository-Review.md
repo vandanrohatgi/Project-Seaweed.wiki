@@ -20,6 +20,19 @@ Trickest collects new CVE data from an awesome github repository known as  [CVE 
 
 Next, They collect the references from the CVE data which hold URLs for POCs. On top of that Trickest uses find-gh-repo to collect POCs hosted on github and adds their URL to the repo. We can extract these POC URLs straight from Trickest instead of CVE list (It contains lesser number of POCs, lesser the number of POCs; lesser are the chances of of us testing for a CVE) for further processing.
 
+Instead of parsing the .md files we can use the ["references.txt"](https://raw.githubusercontent.com/trickest/cve/main/references.txt) and ["github.txt"](https://raw.githubusercontent.com/trickest/cve/main/github.txt) text files which contain the Direct POC URL, saving us the need to extract them.
+
+```
+...
+CVE-1999-1104 - http://marc.info/?l=ntbugtraq&m=88540877601866&w=2
+CVE-1999-1106 - http://www.securityfocus.com/bid/92
+CVE-1999-1224 - http://marc.info/?l=bugtraq&m=87635124302928&w=2
+CVE-1999-1334 - http://www.redhat.com/support/errata/rh50-errata-general.html#elm
+CVE-1999-1392 - http://www.securityfocus.com/bid/9
+...
+
+```
+
 [The Nuclei project](https://github.com/projectdiscovery/nuclei) holds a lot of value for our use case. It contains easy to use [Yaml POCs](https://github.com/projectdiscovery/nuclei-templates/blob/master/cves/2022/CVE-2022-0140.yaml) for CVEs. Example:
 
 ```
@@ -42,11 +55,13 @@ requests:
 ...
 ```
 
-So along with the POCs from Trickest we can also monitor the [Nuclei template repository](https://github.com/projectdiscovery/nuclei-templates) for POCs.
+So along with Trickest we can also monitor the [Nuclei template repository](https://github.com/projectdiscovery/nuclei-templates) for POCs.
 
 ### Classifying Web attacks
 
 Along with the approaches mentioned in the Proposal we can also utilize The nuclei project to identify web CVEs, as it is a tool working around web attacks.
+
+I found that they use a certain binary named "cve-annotate" from the their github workflows. When run, It automatically inserted references to POCs for a given CVE. I'm in contact with the project discovery team to maybe get some help / insight with our case.
 
 ### Triggering Automation
 
