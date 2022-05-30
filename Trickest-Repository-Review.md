@@ -61,7 +61,7 @@ So along with Trickest we can also monitor the [Nuclei template repository](http
 
 Along with the approaches mentioned in the Proposal we can also utilize The nuclei project to identify web CVEs, as it is a tool working around web attacks.
 
-I found that they use a certain binary named "cve-annotate" from the their github workflows. When run, It automatically inserted references to POCs for a given CVE. I'm in contact with the project discovery team to maybe get some help / insight with our case.
+I found that they use a certain binary named "cve-annotate" from their github workflows. When run, It automatically inserted references to POCs for a given CVE.
 
 ### Triggering Automation
 
