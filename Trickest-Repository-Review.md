@@ -57,12 +57,16 @@ requests:
 
 So along with Trickest we can also monitor the [Nuclei template repository](https://github.com/projectdiscovery/nuclei-templates) for POCs.
 
+PS: Upon review of the github section POCs in trickest, It was found that it can lead to false positives as many times they link to repositories which cannot be used.
+
 ### Classifying Web attacks
 
-Along with the approaches mentioned in the Proposal we can also utilize The nuclei project to identify web CVEs, as it is a tool working around web attacks.
+Along with the approaches mentioned in the Proposal we can also utilize The nuclei project to identify web CVEs, as it is a tool working around web attacks. Nuclei tags CVEs as "dns, file, http, headless, network, workflow, ssl, websocket, whois".
 
-I found that they use a certain binary named "cve-annotate" from their github workflows. When run, It automatically inserted references to POCs for a given CVE.
+Nuclei uses a certain binary named "cve-annotate" from their github workflows. When run, It automatically inserted references to POCs for a given CVE. The cve-annotate uses the [nvd project](https://github.com/projectdiscovery/nvd) which fetches information from [https://nvd.nist.gov/](https://nvd.nist.gov/). 
 
 ### Triggering Automation
 
 Trickest provides an [atom feed](https://github.com/trickest/cve/commits/main.atom). It provides updates that were made to the trickest repo (intended for it to notify you if any specific vendor gets a CVE). which we can try and use to trigger our automation.
+
+We can also monitor the Nuclei templates repository for updates, and prefer it for PoCs as it contains easy to use structured yaml files.
